@@ -1,4 +1,14 @@
-# https://query.wikidata.org/ で実行するクエリ例
+# https://query-next.wikidata.org/ で実行するクエリ例
+> **【WikidataのSPARQLエンドポイントの変更について】**  
+> Wikidataの公式サイトにて，Wikidata Query Service（WDQS）のバックエンドを **Blazegraph から QLever に移行** することが発表されている．  
+> - 新しいエンドポイント（v2）https://query-next.wikidata.org/ は **2026年11月23日** から利用できる．  
+> - 従来のエンドポイント（v1）https://query.wikidata.org/ も **2027年6月まで** は利用できるが，**2027年2月頃から性能が低下** する予定．また，旧URLはいずれ新URLへ転送（リダイレクト）される予定．  
+> - 移行の目的は，Wikidataのデータ量の増加に対応し，検索サービスの安定性・性能・持続性を高めること．  
+> - 新しいエンドポイントも同じSPARQLで検索できるが，SPARQL 1.1 の標準に厳密に従うため，Blazegraph独自の機能（`wikibase:mwapi` など）を使うクエリは書き換えが必要な場合がある．なお，本演習で使っているラベル取得（`SERVICE wikibase:label`）は書き換え不要．  
+>
+> 詳細は公式サイトを参照．  
+> - [WDQS backend update（移行の概要・スケジュール）](https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update)  
+> - [Migration Guide（クエリの書き換え方法）](https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update/Migrate)  
 
 ## クエリ例１：都道府県の一覧を取得するSPARQLクエリの例．
 ```SPARQL
